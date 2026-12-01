@@ -3,11 +3,8 @@ import pandas as pd
 
 ##Muunnetaan data pandas data frameksi 
 ## käsittelyä varten
-
-def load_bookloan_data(file_path):
-    # Load the data from a CSV file
-    data = np.genfromtxt(file_path, delimiter=';', dtype=None, encoding=None, names=True)
-    df = pd.DataFrame(data)
+def read_csv_file(file_name):
+    df = pd.read_csv(file_name, sep=";")
     return df
 
 #~ tarkoittaa bitwise NOT -operaattoria. käännettään true falseksi tai 
@@ -27,7 +24,7 @@ def print_bookloans(data):
 file_path = './bookloans.csv'
 
 # Load the data
-bookloan_data = load_bookloan_data(file_path)
+bookloan_data = read_csv_file(file_path)
 
 # Filter the data
 filtered_bookloan_data = remove_bookloans_with_unknown_return_date(bookloan_data)

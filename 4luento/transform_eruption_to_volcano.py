@@ -1,7 +1,7 @@
 
 import pandas as pd
 
-def transform_to_volcanos(eruptions):
+def transform_eruptions_to_volcanos(eruptions):
     volcanos = eruptions[
         ["volcanoNumber", "volcanoName", "Latitude", "Longitude"]
     ].copy()
@@ -17,7 +17,6 @@ def transform_to_volcanos(eruptions):
 
 
 eruptions = pd.read_csv("eruptions.csv", sep=";")
-
-volcanos = transform_to_volcanos(eruptions)
+volcanos = transform_eruptions_to_volcanos(eruptions)
 
 print(volcanos)

@@ -14,3 +14,5 @@ print(unique_volcanos)
 print(f"Number of unique volcanos {len(unique_volcanos)}")
 print(f"Number of volcanos {len(volcanos)}")
 
+
+

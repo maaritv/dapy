@@ -11,19 +11,11 @@ import json
 # compiled by Venzke, E. https://doi.org/10.5479/si.GVP.VOTW5-2025.5.3
 
 def read_csv_file(file_name):
-    # Load CSV into a NumPy array
-    data = np.genfromtxt(file_name, delimiter=';', skip_header=0, names=True, dtype=None, encoding=None)
-    df = pd.DataFrame(data)
+    df = pd.read_csv(file_name, sep=";")
     return df
 
 def read_json_file(file_name):
-    # Lue JSON tiedostosta
-    with open(file_name, "r") as f:
-        data_list = json.load(f)  
-
-        # Muunna NumPy arrayksi
-        data_array = np.array(data_list)
-        df = pd.DataFrame(data_array)
+    df = pd.read_json(file_name)
     return df
 
 
