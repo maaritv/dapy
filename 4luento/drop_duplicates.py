@@ -9,6 +9,7 @@ volcanos = pd.json_normalize(data)
 print(f"Number of volcanos {len(volcanos)}")
 
 unique_volcanos = volcanos.drop_duplicates()
+unique_volcanos.sort_values()
 
 print(unique_volcanos)
 print(f"Number of unique volcanos {len(unique_volcanos)}")

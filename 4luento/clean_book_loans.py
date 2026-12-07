@@ -37,3 +37,4 @@ valid_bookloans = get_valid_book_loans_a(bookloans)
 print(f"{len(valid_bookloans)} bookloans were valid")
 
 print(f"Järjestetty lista {bookloans}")
+
