@@ -22,9 +22,6 @@ def filter_dataset_duck(file_name, name="", value=0):
     AND CAST(amount AS BIGINT) > ?
     ORDER BY CAST(amount as BIGINT) ASC
     """
-
-    #Huom. älä yhdistä where-ehdon parametreja suoraan kyselyyn, vaan anna ne 
-    #kyselyn parametreina, jotta vältytään SQL-injektiolta.
     results = con.execute(query, [name, value]).fetchall()
     return results
 
@@ -68,9 +65,9 @@ def main():
 
     #testaa: Bob Brown ja 500
 
-    my_name=input("Anna asiakkaan nimi")
+    my_name=input("Anna asiakkaan nimi ")
     validate_name(my_name)
-    my_amount=input(f"Anna summa, joka on väliltä {min_amount}-{max_amount}")
+    my_amount=input(f"Anna summa, joka on väliltä {min_amount}-{max_amount} ")
     validate_amount(my_amount, min_amount, max_amount)
     my_amount=int(my_amount)
     """
@@ -83,8 +80,8 @@ def main():
     start_time = time.time()  # Suorituskykymittaus alkaa
     results = filter_dataset_duck(file_path, my_name, my_amount)
     elapsed_time = (time.time() - start_time) * 1000  # ms
-    print(f"Löydettiin {len(results)} riviä Parquet-tiedostosta, joissa etunimi {my_name} ja amount > {my_amount}: Kesto: {elapsed_time}\n")
-    print_results(results)
+    print(f"Löydettiin {len(results)} riviä Parquet-tiedostosta, joissa etunimi {my_name} ja amount > {my_amount}: Kesto: {elapsed_time} ms\n")
+    #print_results(results)
 
     #Selvitä skeema, jos sitä ei ole tiedossa:
     print(pq.read_schema(file_path))
