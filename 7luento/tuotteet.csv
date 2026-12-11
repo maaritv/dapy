@@ -1,0 +1,5 @@
+tuote_id,tuotteen_nimi,hinta,osasto_id,valmistaja_id
+T01,Vedenkeitin,29.90,O01,V01
+T02,Kahvimylly,49.90,O01,V03
+T03,Retkilyhty,19.90,O02,V02
+T04,Telttakiila,2.50,O02,V04

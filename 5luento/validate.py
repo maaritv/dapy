@@ -21,8 +21,8 @@ def validate_xml_with_xsd(xml_file, xsd_file):
 
 if __name__ == "__main__":
     #Hakemistopolut suhteessa hakemistoon, josta ajat sovelluksen. tässä "5luento"
-    xml_file_path = 'data/customer.xml'  # Replace with your XML file path
-    xsd_file_path = 'schemas/customer.xsd'   # Replace with your XSD file path
+    xml_file_path = 'data/books.xml'  # Replace with your XML file path
+    xsd_file_path = 'schemas/books.xsd'   # Replace with your XSD file path
 
     try:
         result=validate_xml_with_xsd(xml_file_path, xsd_file_path)
